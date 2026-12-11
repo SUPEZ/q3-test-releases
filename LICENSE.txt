@@ -1,0 +1,31 @@
+Q3Test — лицензия на использование
+Copyright (c) 2026 SUPEZ. Все права защищены.
+
+1. Программа Q3Test (окно, консольная версия q3test и сопровождающие файлы) предоставляется бесплатно
+   для использования в личных и рабочих целях, в том числе для тестирования собственных и чужих сайтов
+   и приложений.
+2. Запрещается декомпилировать, дизассемблировать и иным способом восстанавливать исходный код
+   программы, изменять её, продавать, сдавать в аренду и распространять от своего имени.
+   Ссылка на официальную страницу загрузки разрешена.
+3. Примеры в папке checks можно свободно копировать и изменять для написания своих проверок.
+   Файл checks/lib/Q3Test.Automation.dll разрешается использовать только для сборки таких проверок.
+4. Программа предоставляется «как есть», без каких-либо гарантий. Автор не отвечает за ущерб,
+   связанный с её использованием, включая ущерб устройствам, данным и учётным записям.
+5. Сторонние компоненты: .NET (MIT), Jint (BSD-2-Clause), Acornima (BSD-3-Clause); их лицензии — в THIRD-PARTY-NOTICES.txt.
+   adb в программу не входит и устанавливается пользователем отдельно.
+
+----------------------------------------------------------------------------------------------------
+
+Q3Test — license to use
+Copyright (c) 2026 SUPEZ. All rights reserved.
+
+1. Q3Test (the window app, the q3test console version and the accompanying files) is provided free of
+   charge for personal and work use, including testing your own and third-party websites and apps.
+2. You may not decompile, disassemble or otherwise recover the source code, modify the program, sell,
+   rent or redistribute it under your own name. Linking to the official download page is allowed.
+3. The samples in the checks folder may be freely copied and changed to write your own checks.
+   checks/lib/Q3Test.Automation.dll may be used only to build such checks.
+4. The program is provided "as is", without warranty of any kind. The author is not liable for any
+   damage arising from its use, including damage to devices, data and accounts.
+5. Third-party components: .NET (MIT), Jint (BSD-2-Clause), Acornima (BSD-3-Clause); see THIRD-PARTY-NOTICES.txt.
+   adb is not included and is installed by the user separately.

@@ -1,0 +1,2 @@
+# Built archives: upload them to GitHub Releases, do not commit them.
+dist/
