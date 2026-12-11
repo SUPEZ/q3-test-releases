@@ -1,119 +1,121 @@
 # Q3Test
 
-**Русский** · [English](#english)
+**English** · [Русский](README.ru.md)
 
-Q3Test проверяет сайты, WebXR-плееры и VR-приложения на настоящем Meta Quest 3. Программа сама:
+Q3Test tests websites, WebXR players and VR apps on a real Meta Quest 3. On its own it:
 
-- открывает страницу в Meta Quest Browser;
-- запускает видео и нажимает кнопки плеера;
-- входит в VR;
-- нажимает кнопки VR-интерфейса виртуальным контроллером;
-- меряет частоту кадров.
+- opens the page in Meta Quest Browser;
+- starts the video and presses the player's buttons;
+- enters VR;
+- presses the buttons of the VR interface with a virtual controller;
+- measures the frame rate.
 
-В конце получается отчёт с шагами, картинками, видео со шлема и логами.
+The result is a report with the steps, pictures, a video of the headset display and logs.
 
-Здесь лежат только готовые сборки и инструкция. Исходный код закрыт.
+This repository holds the ready builds and the guide only. The source code is closed.
 
-## Скачать
+## Download
 
-Последняя версия — на странице **[Releases](../../releases/latest)**.
+The latest version is on the **[Releases](../../releases/latest)** page.
 
-| Файл | Для чего |
+| File | What it is |
 | --- | --- |
-| `Q3Test-<версия>-win-x64.zip` | Программа с окном для Windows 10/11 (64-бит). **Начните с неё** |
-| `q3test-cli-<версия>-win-x64.zip` | Консольная версия для Windows: прогоны без окна, сервер, CI |
-| `q3test-cli-<версия>-linux-x64.tar.gz`, `…-linux-arm64.tar.gz` | Консольная версия для Linux (ПК, мини-ПК, Raspberry Pi рядом со шлемом) |
-| `SHA256SUMS.txt` | Контрольные суммы архивов |
+| `Q3Test-<version>-win-x64.zip` | The app with a window for Windows 10/11 (64-bit). **Start with this one** |
+| `q3test-cli-<version>-win-x64.zip` | The console version for Windows: runs without a window, servers, CI |
+| `q3test-cli-<version>-linux-x64.tar.gz`, `…-linux-arm64.tar.gz` | The console version for Linux (a PC, mini PC or Raspberry Pi next to the headset) |
+| `SHA256SUMS.txt` | Checksums of the archives |
 
-.NET ставить не нужно: всё уже внутри исполняемого файла.
+You do not need to install .NET: it is already inside the executable.
 
-## Что нужно
+## What you need
 
-1. **Meta Quest 3 в режиме разработчика.**
-   1. Включите режим в приложении Meta Horizon на телефоне: *Устройства → шлем → Настройки разработчика → Режим разработчика*.
-   2. Подключите шлем к компьютеру по USB.
-   3. В шлеме разрешите отладку по USB. Лучше отметить «Всегда разрешать с этого компьютера».
+1. **A Meta Quest 3 in developer mode.**
+   1. Turn the mode on in the Meta Horizon app on your phone: *Devices → your headset → Developer settings → Developer mode*.
+   2. Connect the headset to the computer by USB.
+   3. In the headset, allow USB debugging. Ticking "Always allow from this computer" saves you the question next time.
 2. **ADB.**
-   1. Скачайте [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) и распакуйте, например, в `C:\platform-tools`.
-   2. Добавьте эту папку в переменную `PATH` или укажите путь к `adb.exe` в переменной `Q3TEST_ADB`.
-   3. Проверьте: команда `adb devices` должна показать шлем со статусом `device`.
-3. **Wi-Fi (по желанию).** Компьютер и шлем в одной сети, если хотите работать без кабеля.
+   1. Download [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools) and unzip it, for example to `C:\platform-tools`.
+   2. Add that folder to `PATH`, or put the path to `adb.exe` into the `Q3TEST_ADB` environment variable.
+   3. Check: `adb devices` must list the headset as `device`.
+3. **Wi-Fi (optional).** The computer and the headset on the same network, if you want to work without a cable.
 
-## Установка и запуск
+## Install and start
 
-1. Распакуйте `Q3Test-<версия>-win-x64.zip` в любую папку и запустите `Q3Test.exe`.
-2. Windows может показать «Система Windows защитила ваш компьютер»: у программы нет платной цифровой подписи. Нажмите **Подробнее → Выполнить в любом случае**.
-3. Обновление: замените `Q3Test.exe` новым. Настройки, история и свои проверки хранятся отдельно, в `%LOCALAPPDATA%\Q3Test`, и сохраняются.
+1. Unzip `Q3Test-<version>-win-x64.zip` into any folder and run `Q3Test.exe`.
+2. Windows may say "Windows protected your PC": the app has no paid code signature. Choose **More info → Run anyway**.
+3. To update, replace `Q3Test.exe` with the new one. Settings, history and your own checks live separately in `%LOCALAPPDATA%\Q3Test` and stay.
 
-## Первый прогон
+The interface switches between English and Russian.
 
-1. **Подключите шлем.** В полосе вверху окна выберите **USB** и шлем.
-   - Вкладки Meta Quest Browser найдутся сами, кнопка **↻** обновляет список.
-   - Если браузер в шлеме закрыт, откройте его и нажмите **↻**.
-2. **Без кабеля.** Пока шлем подключён по USB, нажмите **Включить по USB**. Q3Test включит ADB по Wi-Fi, найдёт адрес шлема и подключится, после этого кабель можно отключить. После перезагрузки шлема это нужно повторить.
-3. **Запустите проверки.** На вкладке автотестов введите адрес сайта, выберите сценарий и нажмите **Запустить**.
+## First run
 
-| Сценарий | Что проверяет |
+1. **Connect the headset.** In the bar at the top of the window, choose **USB** and the headset.
+   - The Meta Quest Browser tabs are found on their own; the **↻** button refreshes the list.
+   - If the browser is closed in the headset, open it and press **↻**.
+2. **Without a cable.** While the headset is on USB, press **Enable via USB**. Q3Test turns on ADB over Wi-Fi, finds the headset's address and connects; then you can unplug the cable. Repeat this after the headset restarts.
+3. **Run the checks.** On the autotests tab, enter the site address, choose a scenario and press **Run**.
+
+| Scenario | What it checks |
 | --- | --- |
-| Быстрая проверка | Страница открылась без ошибок, плеер найден |
-| Воспроизведение | Видео стартует, не буферизуется, работают пауза и перемотка |
-| VR | Вход в VR, частота кадров, видео в VR, контроллер |
-| Все проверки | Всё вместе, включая выход из VR |
-| **Кнопки VR-плеера DeoVR** | Виртуальный контроллер нажимает все видимые кнопки VR-плеера DeoVR и проверяет, что каждая сработала |
+| Quick check | The page opened without errors, the player was found |
+| Playback | The video starts, does not buffer, pause and seeking work |
+| VR | Entering VR, frame rate, video in VR, the controller |
+| All checks | Everything together, including leaving VR |
+| **DeoVR VR player buttons** | The virtual controller presses every visible button of DeoVR's VR player and checks that each one worked |
 
-Рядом с кнопкой **Запустить**:
+Next to the **Run** button:
 
-- **Записывать видео со шлема** — во время прогона пишется экран шлема.
-- **Закрыть другие вкладки** — перед прогоном в Quest Browser закрываются все вкладки, кроме выбранной. Перед VR-проверками лучше включать: старые страницы мешают WebXR.
+- **Record headset video** records the headset display during the run.
+- **Close other tabs** closes every Quest Browser tab except the selected one before the run. Turn it on for VR checks: old pages get in the way of WebXR.
 
-Во время прогона шлем можно не надевать: на deovr.com программа входит в VR сама. Шлем должен быть включён, а экран не должен гаснуть. Как этого добиться — в разделе «Если что-то не работает».
+You do not have to wear the headset during the run: on deovr.com the app enters VR by itself. The headset must be on and its display must not go dark; see "Troubleshooting" for how.
 
-## Кнопки VR-плеера DeoVR
+## DeoVR VR player buttons
 
-Сценарий **Кнопки VR-плеера DeoVR** показывает, что программа управляет VR-плеером без человека.
+The **DeoVR VR player buttons** scenario shows that the app drives the VR player with nobody in the headset.
 
-1. Программа открывает бесплатный ролик на deovr.com и входит в VR.
-2. Она подключает к VR-сессии **виртуальный контроллер**. Сайт принимает его за настоящий.
-3. Программа читает изображения панелей VR-плеера, находит на них кнопки и нажимает каждую.
-4. После каждого нажатия проверяется результат:
-   - пауза и продолжение;
-   - звук: выключить и включить;
-   - громкость: нажатие в середине ползунка и у его края;
-   - перемотка: на 50 % и на 10 % длины ролика;
-   - меню настроек, проекции и описания ролика: открылось и закрылось;
-   - следующий и предыдущий ролик;
-   - полоса под плеером: прятание панелей, подсказка, профиль.
-5. Кнопки, которые выводят из VR или меняют аккаунт, не нажимаются. Это «Exit VR», «назад», «Sign Out», лайк, «в плейлист», подписка, ссылки на страницы сайта. На картинках они отмечены серым.
+1. The app opens a free video on deovr.com and enters VR.
+2. It connects a **virtual controller** to the VR session. The site takes it for a real one.
+3. The app reads the pictures of the VR player's panels, finds the buttons on them and presses each one.
+4. After every press it checks the result:
+   - pause and play;
+   - sound off and on;
+   - volume: a press in the middle of the slider and at its end;
+   - seeking to 50 % and to 10 % of the video;
+   - the settings, projection and video info menus open and close;
+   - next and previous video;
+   - the strip under the player: hiding the panels, the hint, the profile.
+5. Buttons that leave VR or change the account are not pressed: "Exit VR", "back", "Sign Out", like, "add to playlist", subscribe, links to site pages. They are marked grey in the pictures.
 
-Результат:
+The result:
 
-- **Таблица шагов** в окне. У проверки «Кнопки плеера DeoVR в VR» написано, сколько кнопок сработало.
-- **Кнопка «Картинки и нажатия»**: появляется после прогона, а для прошлых прогонов есть на вкладке истории. Она открывает папку с файлами:
-  - `panel-*.png` — каждая панель и каждое меню с пронумерованными кнопками: зелёная рамка — нажата и отреагировала, жёлтая — нажата без видимой реакции, серая — пропущена намеренно;
-  - `presses.txt` — что изменилось после каждого нажатия;
-  - `buttons.txt` — итог по кнопкам плеера;
-  - `headset-before.png` и `headset-after.png` — снимки шлема до и после.
-- **Видео со шлема**, если была отмечена запись: «История → Открыть видео». Луча виртуального контроллера на видео нет, его видит только сайт. Нажатия видны по ответам плеера: открываются меню, ставится пауза, меняется ролик.
+- **The table of steps** in the window. The "DeoVR player buttons in VR" check says how many buttons worked.
+- **The "Pictures and presses" button** appears after the run; for earlier runs it is on the **History** tab. It opens the folder with:
+  - `panel-*.png`: every panel and menu with numbered buttons. Green: pressed and reacted; yellow: pressed, no visible reaction; grey: skipped on purpose;
+  - `presses.txt`: what changed after each press;
+  - `buttons.txt`: the result for the player buttons;
+  - `headset-before.png` and `headset-after.png`: the headset display before and after.
+- **The headset video**, if recording was on: **History → Open video**. The virtual controller's ray is not in the video: only the site sees it. The presses show in the player's answers: menus open, the video pauses, the video changes.
 
-Две кнопки дают предупреждение, а не ошибку:
+Two buttons give a warning rather than an error:
 
-- **«Центр»** разворачивает сцену туда, куда смотрит голова. Шлем не двигается, поэтому видимых изменений нет.
-- **«Качество»** подсвечивается под лучом, но в VR-режиме DeoVR список качества не открывает.
+- **Recenter** turns the scene to where the head looks. The headset does not move, so nothing visible changes.
+- **Quality** lights up under the ray, but DeoVR does not open the quality list in VR mode.
 
-Весь сценарий идёт около 6 минут.
+The whole scenario takes about 6 minutes.
 
-## Свои проверки
+## Your own checks
 
-Проверки можно дописывать самому, без доступа к коду программы. Примеры и руководство лежат в папке `checks` архива. Окно читает свои проверки из `%LOCALAPPDATA%\Q3Test\checks`; другую папку можно выбрать кнопкой **Папка…** в блоке **Свои проверки**.
+You can add checks yourself without the app's source code. Samples and a guide are in the `checks` folder of the archive. The window reads your checks from `%LOCALAPPDATA%\Q3Test\checks`; choose another folder with **Folder…** in the **Custom checks** block.
 
-- **JavaScript.** Файл `*.check.js` появляется в списке сразу после сохранения. В примере `ExampleVrPanel.check.js` проверка нажимает кнопки в VR.
-- **C#.** Нужен .NET 10 SDK. Скопируйте `checks` целиком и выполните `dotnet build checks/csharp`. Библиотека попадёт в `checks/plugins`. Контракт для сборки, `checks/lib/Q3Test.Automation.dll`, содержит только описания типов, без кода. После обновления Q3Test плагин нужно пересобрать.
+- **JavaScript.** A `*.check.js` file shows up in the list as soon as it is saved. `ExampleVrPanel.check.js` presses buttons in VR.
+- **C#.** You need the .NET 10 SDK. Copy the whole `checks` folder and run `dotnet build checks/csharp`; the library goes to `checks/plugins`. The build contract, `checks/lib/Q3Test.Automation.dll`, holds type descriptions only, no code. Rebuild the plugin after updating Q3Test.
 
-Подробности — в `checks/README.md`.
+Details are in `checks/README.md` (in Russian for now).
 
-## Консольная версия
+## Console version
 
-Делает то же, что окно, но без окна. Подходит для прогонов по расписанию, для сервера рядом со шлемом и для CI.
+It does what the window does, without a window: for scheduled runs, for a server next to the headset and for CI.
 
 ```powershell
 q3test devices
@@ -123,83 +125,52 @@ q3test web --url https://deovr.com/ --close-tabs --tests DeoVrVrPlayerButtonsTes
 q3test run --config q3test.json --report-dir reports
 ```
 
-- `q3test --help` — все команды и параметры.
-- `q3test.example.json` в архиве — пример набора сайтов и приложений для `run`.
-- **Linux:** после распаковки выполните `chmod +x q3test`. Чтобы шлем по USB был доступен без root, скопируйте `51-meta-quest.rules` в `/etc/udev/rules.d/` и добавьте пользователя в группу `plugdev`.
+- `q3test --help` lists every command and option. Add `--lang en` (or set `Q3TEST_LANG=en`) for English output and reports.
+- `q3test.example.json` in the archive is a sample set of sites and apps for `run`.
+- **Linux:** after unpacking, run `chmod +x q3test`. To reach the headset over USB without root, copy `51-meta-quest.rules` to `/etc/udev/rules.d/` and add the user to the `plugdev` group.
 
-В папке отчёта появляются:
+The report folder gets:
 
-- `report.html` — одна страница со всеми шагами;
-- `junit.xml` для CI;
-- снимки шлема и страницы;
-- `attachments/` — картинки панелей и нажатия;
-- `video.mp4` — видео со шлема, если включена запись;
-- `logcat.txt` и `metrics.csv`.
+- `report.html`, one page with all steps;
+- `junit.xml` for CI;
+- pictures of the headset and the page;
+- `attachments/`: panel pictures and presses;
+- `video.mp4`: the headset video, if recording was on;
+- `logcat.txt` and `metrics.csv`.
 
-Коды выхода:
+Exit codes:
 
-| Код | Значение |
+| Code | Meaning |
 | --- | --- |
-| 0 | Всё прошло |
-| 1 | Проверка не прошла |
-| 2 | Ошибка параметров |
-| 3 | Есть пропущенные проверки |
-| 4 | Шлем, ADB или браузер недоступны, такой сбой стоит повторить |
+| 0 | Everything passed |
+| 1 | A check failed |
+| 2 | Wrong options |
+| 3 | Some checks were skipped |
+| 4 | The headset, ADB or the browser is unavailable; worth retrying |
 
-> **Датчик приближения.** Команды `prepare` и `release`, а также режим `--ci` выключают и возвращают датчик приближения: шлем на столе тогда не засыпает. Если вы управляете датчиком сами, не используйте их.
+> **Proximity sensor.** The `prepare` and `release` commands and the `--ci` mode turn the proximity sensor off and back on, so the headset does not sleep on a desk. If you manage the sensor yourself, do not use them.
 
-## Если что-то не работает
+## Troubleshooting
 
-| Что видно | Что сделать |
+| What you see | What to do |
 | --- | --- |
-| Шлема нет в списке | `adb devices` должен показывать `device`. Если `unauthorized`, наденьте шлем и разрешите отладку. Переподключите кабель |
-| Нет вкладок браузера | Откройте Meta Quest Browser в шлеме и нажмите **↻** |
-| Вход в VR падает с `NotSupportedError` | Quest Browser завис. Перезапустите его: `adb shell am force-stop com.oculus.browser`, затем откройте снова |
-| Шлем засыпает, картинка тёмная | Не давайте шлему уснуть: прикройте датчик приближения внутри шлема (например, полоской непрозрачной ленты) или держите шлем надетым |
-| После перезагрузки шлема пропал Wi-Fi | Подключите кабель и снова нажмите **Включить по USB** |
-| Windows не даёт запустить программу | **Подробнее → Выполнить в любом случае** (программа без платной подписи) |
+| The headset is not in the list | `adb devices` must show `device`. If it says `unauthorized`, put the headset on and allow debugging. Reconnect the cable |
+| No browser tabs | Open Meta Quest Browser in the headset and press **↻** |
+| Entering VR fails with `NotSupportedError` | Quest Browser is stuck. Restart it: `adb shell am force-stop com.oculus.browser`, then open it again |
+| The headset falls asleep, the picture is dark | Keep the headset awake: cover the proximity sensor inside it (for example with a strip of opaque tape) or wear it |
+| Wi-Fi is gone after the headset restarted | Connect the cable and press **Enable via USB** again |
+| Windows will not start the app | **More info → Run anyway** (the app has no paid signature) |
 
-## Что нового
+## What's new
 
 ### 1.2.0
 
-- Сценарий **Кнопки VR-плеера DeoVR**: виртуальный контроллер нажимает все видимые кнопки VR-плеера и проверяет логику каждой.
-- Проверка **Обход VR-интерфейса**: находит кнопки на изображениях VR-панелей, нажимает их, заходит в меню. В отчёт идут панели с пронумерованными кнопками.
-- Кнопка **Картинки и нажатия** в окне и папка `attachments/` в отчётах консольной версии.
-- Параметр **Закрыть другие вкладки** в окне и `--close-tabs` в консоли.
-- Свои C#-проверки собираются без исходников, по контракту `checks/lib`.
+- **DeoVR VR player buttons** scenario: the virtual controller presses every visible button of the VR player and checks the logic of each one.
+- **VR interface walk-through** check: finds the buttons on the pictures of the VR panels, presses them and goes into the menus. The report gets the panels with numbered buttons.
+- **Pictures and presses** button in the window and the `attachments/` folder in console reports.
+- **Close other tabs** option in the window and `--close-tabs` in the console.
+- Your own C# checks build without the source, against the `checks/lib` contract.
 
-## Лицензия
+## License
 
-Программа распространяется на условиях из файла `LICENSE.txt`. Пользоваться ею можно бесплатно. Декомпилировать, изменять и распространять её от своего имени нельзя.
-
----
-
-## English
-
-Q3Test tests websites, WebXR players and VR apps on a real Meta Quest 3. It opens the page in Meta Quest Browser, starts the video, presses player buttons, enters VR and presses buttons of the VR interface with a virtual controller. It measures the frame rate and writes a report with steps, pictures, headset video and logs. This repository holds the builds and the guide only; the source is closed.
-
-**Download:** the latest version is on the [Releases](../../releases/latest) page. `Q3Test-<version>-win-x64.zip` is the Windows app; `q3test-cli-<version>-<platform>` is the console version for Windows and Linux. No .NET install is needed.
-
-**You need:**
-
-- a Quest 3 in developer mode, connected by USB with debugging allowed;
-- [Android Platform-Tools](https://developer.android.com/tools/releases/platform-tools) (`adb` in `PATH` or in `Q3TEST_ADB`).
-
-**Start:**
-
-1. Unzip and run `Q3Test.exe`. If Windows SmartScreen warns, choose *More info → Run anyway*.
-2. Pick the headset and a browser tab at the top of the window.
-3. Enter the address, choose a scenario and press **Start**.
-
-The **DeoVR VR player buttons** scenario lets the virtual controller press every visible button of DeoVR's VR player and checks each one. **Pictures and presses** opens the numbered panel pictures and the list of presses. The interface switches between Russian and English.
-
-**Console:** run `q3test --help`, for example:
-
-```
-q3test web --url https://deovr.com/ --close-tabs --scenario vr --report-dir reports
-```
-
-`prepare`, `release` and `--ci` switch the proximity sensor off and back on.
-
-**License:** see `LICENSE.txt`. Free to use; no decompiling, modifying or redistributing.
+The app is distributed under the terms in `LICENSE.txt`. It is free to use; you may not decompile, modify or redistribute it under your own name. Third-party licenses are in `THIRD-PARTY-NOTICES.txt`.
