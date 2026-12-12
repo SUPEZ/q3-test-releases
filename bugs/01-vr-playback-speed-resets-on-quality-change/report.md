@@ -7,7 +7,7 @@
 | **Severity** | Major: a playback setting is lost without notice, and the UI hides that |
 | **Priority** | Medium |
 | **Reproducibility** | _[e.g. 5/5]_ |
-| **Video** | [01-vr-playback-speed-resets-on-quality-change.mp4](01-vr-playback-speed-resets-on-quality-change.mp4) |
+| **Video** | [▶ Watch](01-vr-playback-speed-resets-on-quality-change.mp4) · [⬇ Download, 9.8 MB](https://github.com/SUPEZ/q3-test-releases/raw/main/bugs/01-vr-playback-speed-resets-on-quality-change/01-vr-playback-speed-resets-on-quality-change.mp4) (50 s, MP4 H.264 + AAC, with sound) |
 
 ## Environment
 

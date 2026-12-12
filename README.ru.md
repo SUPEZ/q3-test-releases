@@ -15,10 +15,10 @@
 
 | Баг | Отчёт | Видео |
 | --- | --- | --- |
-| После смены качества скорость сбрасывается на 1x, а меню показывает прежнюю | [отчёт](bugs/01-vr-playback-speed-resets-on-quality-change/report.md) | [видео](bugs/01-vr-playback-speed-resets-on-quality-change/01-vr-playback-speed-resets-on-quality-change.mp4) |
-| Пока грузится VR, видео в окне можно запустить снова, и звук идёт из обоих | [отчёт](bugs/02-double-audio-when-entering-vr-from-separate-window/report.md) | [видео](bugs/02-double-audio-when-entering-vr-from-separate-window/02-double-audio-when-entering-vr-from-separate-window.mp4) |
+| После смены качества скорость сбрасывается на 1x, а меню показывает прежнюю | [отчёт](bugs/01-vr-playback-speed-resets-on-quality-change/report.md) | [▶ смотреть](bugs/01-vr-playback-speed-resets-on-quality-change/01-vr-playback-speed-resets-on-quality-change.mp4) · [⬇ скачать, 9,8 МБ](https://github.com/SUPEZ/q3-test-releases/raw/main/bugs/01-vr-playback-speed-resets-on-quality-change/01-vr-playback-speed-resets-on-quality-change.mp4) |
+| Пока грузится VR, видео в окне можно запустить снова, и звук идёт из обоих | [отчёт](bugs/02-double-audio-when-entering-vr-from-separate-window/report.md) | [▶ смотреть](bugs/02-double-audio-when-entering-vr-from-separate-window/02-double-audio-when-entering-vr-from-separate-window.mp4) · [⬇ скачать, 9,4 МБ](https://github.com/SUPEZ/q3-test-releases/raw/main/bugs/02-double-audio-when-entering-vr-from-separate-window/02-double-audio-when-entering-vr-from-separate-window.mp4) |
 
-GitHub не проигрывает такие большие видео на странице. Откройте ссылку на видео и нажмите **Download raw file** (↓) справа вверху, затем откройте файл на компьютере.
+Каждое видео длится 50 секунд и весит около 10 МБ: MP4 (H.264 + AAC) со звуком, открывается в любом браузере и плеере. **Смотреть** открывает видео на GitHub; если вместо плеера GitHub показывает **View raw**, нажмите **Скачать** и откройте файл на компьютере.
 
 **Чек-лист.** Он тоже на английском. В [`checklist/checklist.md`](checklist/checklist.md) сначала указаны страница и почему выбрана она, затем таблица проверок: что проверить, ожидаемый результат, приоритет (P1–P3) и его причина.
 

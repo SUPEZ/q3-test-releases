@@ -7,7 +7,7 @@
 | **Severity** | Major: two audio tracks play at once, and the window video keeps running hidden while the user is in VR |
 | **Priority** | Medium |
 | **Reproducibility** | _[e.g. 5/5]_ |
-| **Video** | [02-double-audio-when-entering-vr-from-separate-window.mp4](02-double-audio-when-entering-vr-from-separate-window.mp4) |
+| **Video** | [▶ Watch](02-double-audio-when-entering-vr-from-separate-window.mp4) · [⬇ Download, 9.4 MB](https://github.com/SUPEZ/q3-test-releases/raw/main/bugs/02-double-audio-when-entering-vr-from-separate-window/02-double-audio-when-entering-vr-from-separate-window.mp4) (50 s, MP4 H.264 + AAC, with sound) |
 
 ## Environment
 

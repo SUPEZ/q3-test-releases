@@ -15,10 +15,10 @@
 
 | Bug | Report | Video |
 | --- | --- | --- |
-| Changing quality resets the playback speed to 1x, but the menu still shows the old speed | [report](bugs/01-vr-playback-speed-resets-on-quality-change/report.md) | [video](bugs/01-vr-playback-speed-resets-on-quality-change/01-vr-playback-speed-resets-on-quality-change.mp4) |
-| While VR loads, the paused window video can be played again, and both videos play their audio | [report](bugs/02-double-audio-when-entering-vr-from-separate-window/report.md) | [video](bugs/02-double-audio-when-entering-vr-from-separate-window/02-double-audio-when-entering-vr-from-separate-window.mp4) |
+| Changing quality resets the playback speed to 1x, but the menu still shows the old speed | [report](bugs/01-vr-playback-speed-resets-on-quality-change/report.md) | [▶ watch](bugs/01-vr-playback-speed-resets-on-quality-change/01-vr-playback-speed-resets-on-quality-change.mp4) · [⬇ download, 9.8 MB](https://github.com/SUPEZ/q3-test-releases/raw/main/bugs/01-vr-playback-speed-resets-on-quality-change/01-vr-playback-speed-resets-on-quality-change.mp4) |
+| While VR loads, the paused window video can be played again, and both videos play their audio | [report](bugs/02-double-audio-when-entering-vr-from-separate-window/report.md) | [▶ watch](bugs/02-double-audio-when-entering-vr-from-separate-window/02-double-audio-when-entering-vr-from-separate-window.mp4) · [⬇ download, 9.4 MB](https://github.com/SUPEZ/q3-test-releases/raw/main/bugs/02-double-audio-when-entering-vr-from-separate-window/02-double-audio-when-entering-vr-from-separate-window.mp4) |
 
-GitHub does not play videos of this size in the page. Open the video link and press **Download raw file** (↓) at the top right, then play the file on your computer.
+Each video is 50 seconds long, about 10 MB, MP4 (H.264 + AAC) with sound, so any browser or player opens it. **Watch** opens the video on GitHub; if GitHub shows **View raw** instead of a player, use **Download** and play the file on your computer.
 
 **Checklist.** [`checklist/checklist.md`](checklist/checklist.md) names the page and why it was chosen, then lists the checks in a table: what to verify, the expected result, the priority (P1–P3) and the reason for it.
 
