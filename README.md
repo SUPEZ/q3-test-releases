@@ -2,6 +2,46 @@
 
 **English** · [Русский](README.ru.md)
 
+<!-- repository-only: the release script leaves this part out of the archives -->
+## What is in this repository
+
+| Where | What it is |
+| --- | --- |
+| [**Releases**](../../releases/latest) | Ready builds of Q3Test for Windows and Linux. See [Quick start](#quick-start) below |
+| [`bugs/`](bugs) | Two bug reports for the DeoVR VR player, each with a video of the bug |
+| [`checklist/`](checklist/checklist.md) | A test checklist for a DeoVR video page: 14 checks with priorities and reasons |
+
+**Bug reports.** Each bug has its own folder with `report.md` and a video. The report has the environment, steps, actual and expected result, and why this bug was chosen.
+
+| Bug | Report | Video |
+| --- | --- | --- |
+| Changing quality resets the playback speed to 1x, but the menu still shows the old speed | [report](bugs/01-vr-playback-speed-resets-on-quality-change/report.md) | [video](bugs/01-vr-playback-speed-resets-on-quality-change/01-vr-playback-speed-resets-on-quality-change.mp4) |
+| While VR loads, the paused window video can be played again, and both videos play their audio | [report](bugs/02-double-audio-when-entering-vr-from-separate-window/report.md) | [video](bugs/02-double-audio-when-entering-vr-from-separate-window/02-double-audio-when-entering-vr-from-separate-window.mp4) |
+
+GitHub does not play videos of this size in the page. Open the video link and press **Download raw file** (↓) at the top right, then play the file on your computer.
+
+**Checklist.** [`checklist/checklist.md`](checklist/checklist.md) names the page and why it was chosen, then lists the checks in a table: what to verify, the expected result, the priority (P1–P3) and the reason for it.
+
+## Quick start
+
+1. **Download.** Get `Q3Test-<version>-win-x64.zip` from [Releases](../../releases/latest), unzip it and run `Q3Test.exe`. If Windows warns, choose **More info → Run anyway**.
+2. **Prepare the headset.** Turn on developer mode on the Quest 3, install [Platform-Tools](https://developer.android.com/tools/releases/platform-tools) (`adb`), connect the headset by USB and allow debugging in it. Details: [What you need](#what-you-need).
+3. **Connect.** In the bar at the top of the window, choose **USB** and the headset. The app disables the proximity sensor by itself, so the headset does not fall asleep on the desk. For Wi-Fi, press **Enable via USB** and unplug the cable.
+4. **Run an autotest.** Open Meta Quest Browser in the headset. On the **Site autotests** tab:
+   1. enter `https://deovr.com/`;
+   2. choose **DeoVR VR player buttons**;
+   3. tick **Close other tabs** and **Record headset video**;
+   4. press **Run**.
+5. **Look at the result.** After about 5 minutes you have:
+   - the table of steps;
+   - the **Pictures and presses** folder (panels with numbered buttons, the list of presses);
+   - the headset video under **History → Open video**.
+
+To record a session by hand, use the **Quest Browser** tab. Enter an address, tick **Record video** and press **Open and record**. Then press **Stop**: the logs, the network requests, a CSV of the headset's metrics and the video are saved in the history.
+<!-- /repository-only -->
+
+## About Q3Test
+
 Q3Test tests websites, WebXR players and VR apps on a real Meta Quest 3. On its own it:
 
 - opens the page in Meta Quest Browser;
@@ -12,7 +52,7 @@ Q3Test tests websites, WebXR players and VR apps on a real Meta Quest 3. On its 
 
 The result is a report with the steps, pictures, a video of the headset display and logs.
 
-This repository holds the ready builds and the guide only. The source code is closed.
+The ready builds are on the Releases page; the source code is closed.
 
 ## Download
 
@@ -53,7 +93,13 @@ The interface switches between English and Russian.
    - The Meta Quest Browser tabs are found on their own; the **↻** button refreshes the list.
    - If the browser is closed in the headset, open it and press **↻**.
 2. **Without a cable.** While the headset is on USB, press **Enable via USB**. Q3Test turns on ADB over Wi-Fi, finds the headset's address and connects; then you can unplug the cable. Repeat this after the headset restarts.
-3. **Run the checks.** On the autotests tab, enter the site address, choose a scenario and press **Run**.
+3. **The headset stays ready.** With **Disable on connect** ticked (the default), the proximity sensor is disabled as soon as the headset connects, so it does not fall asleep when nobody wears it. Every 15 seconds the app checks the headset:
+   - a headset that fell asleep is woken, and its sensor disabled again;
+   - a headset that stopped answering is shown in the connection bar;
+   - over Wi-Fi, the last address is tried again every 30 seconds.
+
+   If you turn the sensor back on with the button, the app leaves it alone until the headset reconnects. On closing, the app turns the sensor back on.
+4. **Run the checks.** On the autotests tab, enter the site address, choose a scenario and press **Run**.
 
 | Scenario | What it checks |
 | --- | --- |
@@ -69,6 +115,23 @@ Next to the **Run** button:
 - **Close other tabs** closes every Quest Browser tab except the selected one before the run. Turn it on for VR checks: old pages get in the way of WebXR.
 
 You do not have to wear the headset during the run: on deovr.com the app enters VR by itself. The headset must be on and its display must not go dark; see "Troubleshooting" for how.
+
+## Quest Browser tab: logs, metrics and video
+
+The **Quest Browser** tab records what happens on a page while you use it yourself:
+
+1. Enter an address.
+2. Tick **Record video** if you want the headset display recorded.
+3. Press **Open and record**.
+4. When you are done, press **Stop**.
+
+The recording is saved in **History**:
+
+- **Logs** and **Network**: the page's console messages and requests.
+- **Performance**: a CSV of the headset's metrics is created by itself from the headset log. It has the frame rate, stale frames, CPU and GPU load, and temperature, once a second. The chart shows it at once; **Import CSV…** is only needed for files from other tools.
+- **Open video**: the headset display, if **Record video** was ticked. It is the same setting as **Record headset video** on the autotests tab.
+
+The autotests save the metrics CSV the same way.
 
 ## DeoVR VR player buttons
 
@@ -157,11 +220,20 @@ Exit codes:
 | The headset is not in the list | `adb devices` must show `device`. If it says `unauthorized`, put the headset on and allow debugging. Reconnect the cable |
 | No browser tabs | Open Meta Quest Browser in the headset and press **↻** |
 | Entering VR fails with `NotSupportedError` | Quest Browser is stuck. Restart it: `adb shell am force-stop com.oculus.browser`, then open it again |
-| The headset falls asleep, the picture is dark | Keep the headset awake: cover the proximity sensor inside it (for example with a strip of opaque tape) or wear it |
+| The headset falls asleep, the picture is dark | Keep **Disable on connect** ticked: the app disables the sensor and wakes the headset. If it is unticked, press **Disable sensor**, or wear the headset |
+| "The headset is listed by ADB but does not answer" | Wi-Fi dropped or the headset is restarting. The app tries the last address again every 30 seconds; if that does not help, connect the cable and press **Enable via USB** |
 | Wi-Fi is gone after the headset restarted | Connect the cable and press **Enable via USB** again |
 | Windows will not start the app | **More info → Run anyway** (the app has no paid signature) |
 
 ## What's new
+
+### 1.3.0
+
+- **Disable on connect** (on by default): the proximity sensor is disabled as soon as the headset connects.
+- **Headset readiness check** every 15 seconds: the app sees when the headset is asleep or does not answer, wakes it, and reconnects over Wi-Fi.
+- **Metrics CSV is created by itself** for every recording and every autotest run, from the headset log. The **Performance** tab shows it at once.
+- **Video on the Quest Browser tab**: the **Record video** checkbox works and the video is saved in the history.
+- The app name is in the middle of the title bar, the icon in the left corner.
 
 ### 1.2.0
 
