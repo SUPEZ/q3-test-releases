@@ -3,6 +3,11 @@
 **English** · [Русский](README.ru.md)
 
 <!-- repository-only: the release script leaves this part out of the archives -->
+<p align="center">
+  <a href="Content/Autotesting%20decoy%20controller.mp4"><img src="Content/autotest-preview.gif" width="100%" alt="Q3Test runs an autotest on Meta Quest 3: the virtual controller presses the buttons of the DeoVR VR player"></a>
+</p>
+<p align="center"><sub>An autotest run in the headset, at about 3× speed. Full video, 1:53: <a href="Content/Autotesting%20decoy%20controller.mp4">▶ watch</a> · <a href="https://github.com/SUPEZ/q3-test-releases/raw/main/Content/Autotesting%20decoy%20controller.mp4">⬇ download</a></sub></p>
+
 ## What is in this repository
 
 | Where | What it is |
@@ -10,7 +15,7 @@
 | [**Releases**](../../releases/latest) | Ready builds of Q3Test for Windows and Linux. See [Quick start](#quick-start) below |
 | [`bugs/`](bugs) | Two bug reports for the DeoVR VR player, each with a video of the bug |
 | [`checklist/`](checklist/checklist.md) | A test checklist for a DeoVR video page: 14 checks with priorities and reasons |
-| [`Content/`](Content) | A video of an autotest run in the headset |
+| [`Content/`](Content) | A video of an autotest run in the headset and its animation at the top of this page |
 
 **Bug reports.** Each bug has its own folder with `report.md` and a video. The report has the environment, steps, actual and expected result, and why this bug was chosen.
 
@@ -36,7 +41,7 @@ Q3Test is a Windows app, with a console version, that tests websites and VR play
 
 Each run gives a table of steps, pictures of the panels with numbered buttons, a video of the headset display and the logs. The scenarios are described in [First run](#first-run) and [DeoVR VR player buttons](#deovr-vr-player-buttons).
 
-**Video of an autotest run** (1:53, 21.8 MB, MP4 H.264): [▶ watch](Content/Autotesting%20decoy%20controller.mp4) · [⬇ download](https://github.com/SUPEZ/q3-test-releases/raw/main/Content/Autotesting%20decoy%20controller.mp4)
+**Video of an autotest run**: the animation at the top of this page, or the full video (1:53, 21.8 MB, MP4 H.264): [▶ watch](Content/Autotesting%20decoy%20controller.mp4) · [⬇ download](https://github.com/SUPEZ/q3-test-releases/raw/main/Content/Autotesting%20decoy%20controller.mp4)
 
 **Logging.** While you use a page yourself on the **Quest Browser** tab, or while an autotest runs, the app collects:
 

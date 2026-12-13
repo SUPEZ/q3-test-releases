@@ -3,6 +3,11 @@
 [English](README.md) · **Русский**
 
 <!-- repository-only: the release script leaves this part out of the archives -->
+<p align="center">
+  <a href="Content/Autotesting%20decoy%20controller.mp4"><img src="Content/autotest-preview.gif" width="100%" alt="Q3Test проводит автотест на Meta Quest 3: виртуальный контроллер нажимает кнопки VR-плеера DeoVR"></a>
+</p>
+<p align="center"><sub>Прогон автотеста в шлеме, ускорено примерно в 3 раза. Полное видео, 1:53: <a href="Content/Autotesting%20decoy%20controller.mp4">▶ смотреть</a> · <a href="https://github.com/SUPEZ/q3-test-releases/raw/main/Content/Autotesting%20decoy%20controller.mp4">⬇ скачать</a></sub></p>
+
 ## Что в этом репозитории
 
 | Где | Что это |
@@ -10,7 +15,7 @@
 | [**Releases**](../../releases/latest) | Готовые сборки Q3Test для Windows и Linux. См. [Быстрый старт](#быстрый-старт) ниже |
 | [`bugs/`](bugs) | Два баг-репорта на VR-плеер DeoVR, у каждого видео с багом |
 | [`checklist/`](checklist/checklist.md) | Чек-лист для страницы видео DeoVR: 14 проверок с приоритетами и обоснованиями |
-| [`Content/`](Content) | Видео прогона автотеста в шлеме |
+| [`Content/`](Content) | Видео прогона автотеста в шлеме и его анимация в начале страницы |
 
 **Баг-репорты.** Отчёты на английском. У каждого бага своя папка, в ней `report.md` и видео. В отчёте окружение, шаги, фактический и ожидаемый результат и почему выбран этот баг.
 
@@ -36,7 +41,7 @@ Q3Test — программа для Windows (есть и консольная �
 
 После прогона есть таблица шагов, картинки панелей с пронумерованными кнопками, видео с экрана шлема и логи. Сценарии описаны в разделах [Первый прогон](#первый-прогон) и [Кнопки VR-плеера DeoVR](#кнопки-vr-плеера-deovr).
 
-**Видео прогона автотеста** (1:53, 21,8 МБ, MP4 H.264): [▶ смотреть](Content/Autotesting%20decoy%20controller.mp4) · [⬇ скачать](https://github.com/SUPEZ/q3-test-releases/raw/main/Content/Autotesting%20decoy%20controller.mp4)
+**Видео прогона автотеста**: анимация в начале страницы или полное видео (1:53, 21,8 МБ, MP4 H.264): [▶ смотреть](Content/Autotesting%20decoy%20controller.mp4) · [⬇ скачать](https://github.com/SUPEZ/q3-test-releases/raw/main/Content/Autotesting%20decoy%20controller.mp4)
 
 **Логирование.** Пока вы сами работаете со страницей на вкладке **Quest Browser** или пока идёт автотест, программа собирает:
 
