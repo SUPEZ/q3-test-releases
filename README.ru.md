@@ -6,7 +6,7 @@
 <p align="center">
   <a href="Content/Autotesting%20decoy%20controller.mp4"><img src="Content/autotest-preview.gif" width="100%" alt="Q3Test проводит автотест на Meta Quest 3: виртуальный контроллер нажимает кнопки VR-плеера DeoVR"></a>
 </p>
-<p align="center"><sub>Прогон автотеста в шлеме, ускорено примерно в 3 раза. Полное видео, 1:53: <a href="Content/Autotesting%20decoy%20controller.mp4">▶ смотреть</a> · <a href="https://github.com/SUPEZ/q3-test-releases/raw/main/Content/Autotesting%20decoy%20controller.mp4">⬇ скачать</a></sub></p>
+<p align="center"><sub>Прогон автотеста в шлеме: по 5 секунд из начала, середины и конца, с обычной скоростью. Полное видео, 1:53: <a href="Content/Autotesting%20decoy%20controller.mp4">▶ смотреть</a> · <a href="https://github.com/SUPEZ/q3-test-releases/raw/main/Content/Autotesting%20decoy%20controller.mp4">⬇ скачать</a></sub></p>
 
 ## Что в этом репозитории
 

@@ -6,7 +6,7 @@
 <p align="center">
   <a href="Content/Autotesting%20decoy%20controller.mp4"><img src="Content/autotest-preview.gif" width="100%" alt="Q3Test runs an autotest on Meta Quest 3: the virtual controller presses the buttons of the DeoVR VR player"></a>
 </p>
-<p align="center"><sub>An autotest run in the headset, at about 3× speed. Full video, 1:53: <a href="Content/Autotesting%20decoy%20controller.mp4">▶ watch</a> · <a href="https://github.com/SUPEZ/q3-test-releases/raw/main/Content/Autotesting%20decoy%20controller.mp4">⬇ download</a></sub></p>
+<p align="center"><sub>An autotest run in the headset: 5 seconds from the start, the middle and the end, at normal speed. Full video, 1:53: <a href="Content/Autotesting%20decoy%20controller.mp4">▶ watch</a> · <a href="https://github.com/SUPEZ/q3-test-releases/raw/main/Content/Autotesting%20decoy%20controller.mp4">⬇ download</a></sub></p>
 
 ## What is in this repository
 
