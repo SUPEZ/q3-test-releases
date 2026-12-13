@@ -10,6 +10,7 @@
 | [**Releases**](../../releases/latest) | Ready builds of Q3Test for Windows and Linux. See [Quick start](#quick-start) below |
 | [`bugs/`](bugs) | Two bug reports for the DeoVR VR player, each with a video of the bug |
 | [`checklist/`](checklist/checklist.md) | A test checklist for a DeoVR video page: 14 checks with priorities and reasons |
+| [`Content/`](Content) | A video of an autotest run in the headset |
 
 **Bug reports.** Each bug has its own folder with `report.md` and a video. The report has the environment, steps, actual and expected result, and why this bug was chosen.
 
@@ -21,6 +22,33 @@
 Each video is 50 seconds long, about 10 MB, MP4 (H.264 + AAC) with sound, so any browser or player opens it. **Watch** opens the video on GitHub; if GitHub shows **View raw** instead of a player, use **Download** and play the file on your computer.
 
 **Checklist.** [`checklist/checklist.md`](checklist/checklist.md) names the page and why it was chosen, then lists the checks in a table: what to verify, the expected result, the priority (P1–P3) and the reason for it.
+
+## What Q3Test does: autotests and logging
+
+Q3Test is a Windows app, with a console version, that tests websites and VR players on a real Meta Quest 3 over ADB. It does two jobs.
+
+**Autotests.** The app drives the headset by itself, so nobody has to wear it:
+
+- opens the page in Meta Quest Browser and checks that it loaded without errors;
+- starts the video and checks playback, pause and seeking;
+- enters VR and measures the frame rate;
+- connects a virtual controller to the VR session, presses the buttons of the VR player and checks what each one did.
+
+Each run gives a table of steps, pictures of the panels with numbered buttons, a video of the headset display and the logs. The scenarios are described in [First run](#first-run) and [DeoVR VR player buttons](#deovr-vr-player-buttons).
+
+**Video of an autotest run** (1:53, 21.8 MB, MP4 H.264): [▶ watch](Content/Autotesting%20decoy%20controller.mp4) · [⬇ download](https://github.com/SUPEZ/q3-test-releases/raw/main/Content/Autotesting%20decoy%20controller.mp4)
+
+**Logging.** While you use a page yourself on the **Quest Browser** tab, or while an autotest runs, the app collects:
+
+| What | Where it comes from |
+| --- | --- |
+| The page's console messages | Quest Browser, over the DevTools protocol |
+| Network requests | Quest Browser, over the DevTools protocol |
+| Headset metrics CSV: frame rate, stale frames, CPU and GPU load, temperature, once a second | The headset log (logcat); the CSV is created by itself |
+| Video of the headset display | Recorded on the headset |
+| The headset log | `logcat.txt` in the console version's reports |
+
+Everything is kept in **History**, and the **Performance** tab draws the metrics as a chart. Details: [Quest Browser tab](#quest-browser-tab-logs-metrics-and-video), [Console version](#console-version).
 
 ## Quick start
 
